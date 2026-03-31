@@ -1,6 +1,7 @@
 "use client";
 
 import { SN_MAPPINGS, SNMapping } from "@/lib/data";
+import { Highlight } from "@/lib/highlight";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -39,22 +40,26 @@ export function SNProductMapping({ query, onResultCount }: Props) {
           {filtered.map((mapping) => (
             <Card key={mapping.challenge} className="border-l-4 border-l-[#81b5a1]">
               <CardHeader className="pb-2">
-                <CardTitle className="text-base">{mapping.challenge}</CardTitle>
+                <CardTitle className="text-base">
+                  <Highlight text={mapping.challenge} query={query} />
+                </CardTitle>
                 <div className="flex flex-wrap gap-1 mt-1">
                   <Badge className="text-xs bg-[#293e40] text-white hover:bg-[#293e40]/90">
-                    {mapping.snProduct}
+                    <Highlight text={mapping.snProduct} query={query} />
                   </Badge>
                   <Badge variant="outline" className="text-xs">
-                    {mapping.snModule}
+                    <Highlight text={mapping.snModule} query={query} />
                   </Badge>
                 </div>
               </CardHeader>
               <CardContent className="space-y-2">
-                <p className="text-sm text-muted-foreground">{mapping.description}</p>
+                <p className="text-sm text-muted-foreground">
+                  <Highlight text={mapping.description} query={query} />
+                </p>
                 <div className="flex flex-wrap gap-1">
                   {mapping.tags.map((tag) => (
                     <Badge key={tag} variant="secondary" className="text-xs font-normal">
-                      {tag}
+                      <Highlight text={tag} query={query} />
                     </Badge>
                   ))}
                 </div>

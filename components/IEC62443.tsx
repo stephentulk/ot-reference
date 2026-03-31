@@ -1,6 +1,7 @@
 "use client";
 
 import { IEC_REQUIREMENTS, IECRequirement } from "@/lib/data";
+import { Highlight } from "@/lib/highlight";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -58,17 +59,21 @@ export function IEC62443({ query, onResultCount }: Props) {
                   </span>
                   <div>
                     <Badge variant="outline" className="mb-1 text-xs">
-                      {req.code}
+                      <Highlight text={req.code} query={query} />
                     </Badge>
-                    <CardTitle className="text-base leading-tight">{req.name}</CardTitle>
+                    <CardTitle className="text-base leading-tight">
+                      <Highlight text={req.name} query={query} />
+                    </CardTitle>
                   </div>
                 </div>
               </CardHeader>
               <CardContent className="space-y-2">
-                <p className="text-sm text-muted-foreground">{req.description}</p>
+                <p className="text-sm text-muted-foreground">
+                  <Highlight text={req.description} query={query} />
+                </p>
                 <div className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
                   <span className="font-medium text-foreground">SN relevance: </span>
-                  {req.snRelevance}
+                  <Highlight text={req.snRelevance} query={query} />
                 </div>
               </CardContent>
             </Card>

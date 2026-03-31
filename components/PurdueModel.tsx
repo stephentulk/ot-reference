@@ -1,6 +1,7 @@
 "use client";
 
 import { PURDUE_LEVELS, PurdueLevel } from "@/lib/data";
+import { Highlight } from "@/lib/highlight";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -12,7 +13,6 @@ const ZONE_COLORS: Record<PurdueLevel["zone"], string> = {
   field: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
 };
 
-// Hex values used for both the badge bg and the diagram bars
 const LEVEL_HEX: Record<number, string> = {
   0: "#16a34a",
   1: "#f97316",
@@ -55,15 +55,13 @@ function PurdueDiagram({ matchedLevels }: { matchedLevels: Set<number> }) {
         Architecture Overview
       </p>
 
-      {/* Render levels 5 → 0 (top of stack = enterprise, bottom = field) */}
       <div className="flex flex-col gap-1">
-        {[...PURDUE_LEVELS].reverse().map((level, idx, arr) => {
+        {[...PURDUE_LEVELS].reverse().map((level) => {
           const isMatch = !isFiltering || matchedLevels.has(level.level);
-          const showBoundary = level.level === 3; // boundary sits below L4, above L3
+          const showBoundary = level.level === 3;
 
           return (
             <div key={level.level}>
-              {/* IT/OT boundary line between level 4 and level 3 */}
               {showBoundary && (
                 <div className="flex items-center gap-2 my-1.5">
                   <div className="flex-1 border-t-2 border-dashed border-muted-foreground/40" />
@@ -77,14 +75,11 @@ function PurdueDiagram({ matchedLevels }: { matchedLevels: Set<number> }) {
               <div
                 className="flex items-center gap-3 rounded-md px-3 py-2 transition-opacity"
                 style={{
-                  backgroundColor: isMatch
-                    ? `${LEVEL_HEX[level.level]}18`
-                    : undefined,
+                  backgroundColor: isMatch ? `${LEVEL_HEX[level.level]}18` : undefined,
                   borderLeft: `4px solid ${isMatch ? LEVEL_HEX[level.level] : "#e5e7eb"}`,
                   opacity: isMatch ? 1 : 0.35,
                 }}
               >
-                {/* Level badge */}
                 <span
                   className={`shrink-0 inline-flex h-6 w-6 items-center justify-center rounded-full text-white text-xs font-bold ${
                     isMatch ? LEVEL_BG_CLASS[level.level] : "bg-muted-foreground/30"
@@ -93,7 +88,6 @@ function PurdueDiagram({ matchedLevels }: { matchedLevels: Set<number> }) {
                   {level.level}
                 </span>
 
-                {/* Name + zone */}
                 <div className="flex flex-1 items-center gap-2 min-w-0">
                   <span className="text-sm font-medium truncate">{level.name}</span>
                   <Badge
@@ -106,14 +100,9 @@ function PurdueDiagram({ matchedLevels }: { matchedLevels: Set<number> }) {
                   </Badge>
                 </div>
 
-                {/* Key examples — show first 3, truncate */}
                 <div className="hidden md:flex gap-1 shrink-0">
                   {level.examples.slice(0, 3).map((ex) => (
-                    <Badge
-                      key={ex}
-                      variant="outline"
-                      className="text-xs font-normal"
-                    >
+                    <Badge key={ex} variant="outline" className="text-xs font-normal">
                       {ex.replace(/ \(.*?\)/, "")}
                     </Badge>
                   ))}
@@ -171,7 +160,9 @@ export function PurdueModel({ query, onResultCount }: Props) {
                   >
                     {level.level}
                   </span>
-                  <CardTitle className="text-base">{level.name}</CardTitle>
+                  <CardTitle className="text-base">
+                    <Highlight text={level.name} query={query} />
+                  </CardTitle>
                 </div>
                 <Badge
                   variant="secondary"
@@ -181,11 +172,13 @@ export function PurdueModel({ query, onResultCount }: Props) {
                 </Badge>
               </CardHeader>
               <CardContent className="space-y-2">
-                <p className="text-sm text-muted-foreground">{level.description}</p>
+                <p className="text-sm text-muted-foreground">
+                  <Highlight text={level.description} query={query} />
+                </p>
                 <div className="flex flex-wrap gap-1">
                   {level.examples.map((ex) => (
                     <Badge key={ex} variant="outline" className="text-xs font-normal">
-                      {ex}
+                      <Highlight text={ex} query={query} />
                     </Badge>
                   ))}
                 </div>

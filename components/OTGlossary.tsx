@@ -1,6 +1,7 @@
 "use client";
 
 import { GLOSSARY_TERMS, GlossaryTerm } from "@/lib/data";
+import { Highlight } from "@/lib/highlight";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -20,11 +21,6 @@ const LEVEL_HEX: Record<number, string> = {
   4: "#2563eb",
   5: "#3b82f6",
 };
-
-function formatLevel(level: number | number[]): string {
-  if (Array.isArray(level)) return level.map((l) => `L${l}`).join(" / ");
-  return `L${level}`;
-}
 
 function levelNumbers(level: number | number[]): number[] {
   return Array.isArray(level) ? level : [level];
@@ -71,19 +67,19 @@ export function OTGlossary({ query, onResultCount }: Props) {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((term) => {
             const levels =
-              term.purdueLevel !== undefined
-                ? levelNumbers(term.purdueLevel)
-                : [];
+              term.purdueLevel !== undefined ? levelNumbers(term.purdueLevel) : [];
 
             return (
               <Card key={term.term}>
                 <CardHeader className="pb-1">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <CardTitle className="text-base">{term.term}</CardTitle>
+                      <CardTitle className="text-base">
+                        <Highlight text={term.term} query={query} />
+                      </CardTitle>
                       {term.fullName && (
                         <p className="text-xs text-muted-foreground mt-0.5 truncate">
-                          {term.fullName}
+                          <Highlight text={term.fullName} query={query} />
                         </p>
                       )}
                     </div>
@@ -95,7 +91,6 @@ export function OTGlossary({ query, onResultCount }: Props) {
                     </Badge>
                   </div>
 
-                  {/* Purdue level badge(s) */}
                   {levels.length > 0 && (
                     <div className="flex items-center gap-1.5 mt-1.5">
                       <span className="text-xs text-muted-foreground">Purdue:</span>
@@ -115,7 +110,9 @@ export function OTGlossary({ query, onResultCount }: Props) {
                   )}
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">{term.definition}</p>
+                  <p className="text-sm text-muted-foreground">
+                    <Highlight text={term.definition} query={query} />
+                  </p>
                 </CardContent>
               </Card>
             );
