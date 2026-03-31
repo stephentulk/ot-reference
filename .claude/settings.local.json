@@ -3,7 +3,14 @@
     "allow": [
       "Bash(npx:*)",
       "Bash(printf \"1\\\\n\")",
-      "Bash(printf \"\\\\n\")"
+      "Bash(printf \"\\\\n\")",
+      "Bash(npm run:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git config:*)",
+      "Bash(git checkout:*)",
+      "Bash(git remote:*)",
+      "Bash(git branch:*)"
     ]
   }
 }
