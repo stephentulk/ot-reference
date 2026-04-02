@@ -29,6 +29,19 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## OT Asset Summary
+
+The following table summarizes the demo asset inventory defined in `ot_asset_management.sql`, grouped by Purdue Model level. Data queried directly from the SQLite schema.
+
+| Purdue Level | Total Assets | Asset Types | Total Vuln Exposures | Unpatched | Unpatched Critical |
+|:---:|:---:|---|:---:|:---:|:---:|
+| 0 | 2 | Sensor, RTU | 0 | 0 | 0 |
+| 1 | 4 | PLC, RTU | 5 | 4 | **2** |
+| 2 | 3 | HMI, SCADA Server | 2 | 1 | **1** |
+| 3 | 1 | SCADA Server | 1 | 1 | 0 |
+
+> **3 unpatched critical vulnerabilities** span Levels 1–2 — the highest-risk exposure sits in Level 1 Basic Control devices (PLCs and RTUs) where a compromise can directly affect physical processes.
+
 ## MCP Integrations
 
 This project uses the [Model Context Protocol (MCP)](https://modelcontextprotocol.io) to connect Claude Code to external systems during development and demo workflows. MCP servers provide Claude with structured access to live data and services without requiring custom API glue code.
