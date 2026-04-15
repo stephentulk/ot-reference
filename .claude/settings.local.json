@@ -10,7 +10,14 @@
       "Bash(git config:*)",
       "Bash(git checkout:*)",
       "Bash(git remote:*)",
-      "Bash(git branch:*)"
+      "Bash(git branch:*)",
+      "Bash(open http://localhost:3000/demo-builder)",
+      "WebFetch(domain:www.servicenow.com)",
+      "WebFetch(domain:brand.servicenow.com)",
+      "WebSearch",
+      "WebFetch(domain:www.schemecolor.com)",
+      "Bash(npm install:*)",
+      "Bash(npm pkg:*)"
     ]
   }
 }

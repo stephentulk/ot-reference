@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# SSH keys (do not commit)
+githubkey.txt
+githubkey.txt.pub

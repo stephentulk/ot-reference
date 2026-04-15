@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import Link from "next/link";
 import { SearchBar } from "@/components/SearchBar";
 import { PurdueModel } from "@/components/PurdueModel";
 import { IEC62443 } from "@/components/IEC62443";
@@ -46,6 +47,12 @@ export default function HomePage() {
                 {link.label}
               </a>
             ))}
+            <Link
+              href="/demo-builder"
+              className="hover:text-foreground transition-colors font-medium text-[#81B5A1]"
+            >
+              Demo Builder
+            </Link>
           </nav>
           <div className="sm:ml-auto">
             <SearchBar query={query} onChange={setQuery} resultCount={totalResults} />
